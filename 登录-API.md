@@ -1,14 +1,16 @@
 # 1.1 登录与刷新 API
 
 >[!WARNING]
->为了避免刷量导致的服务可用性~和钱包可用性下降~，进而间接影响用户体验，我们强烈建议对登录数据进行检查。
+>为了避免滥用导致的服务可用性~和钱包可用性下降~，进而间接影响用户体验，我们强烈建议对登录数据进行检查。
 >
+
+## 登录
 
 登录接口地址为:
 
 ```http
 
-POST /api/login
+POST /api/auth/login
 
 ```
 
@@ -33,19 +35,30 @@ POST /api/login
 {
     "status":201,
     "access_token":"<访问令牌>",
-    "refresh_token":"<刷新令牌>",
     "expire_in":172800
 }
 
 ```
 
-如果没有通过检查，服务端应返回 403 响应，格式如下。
+如果没有通过检查，服务端应返回 400 响应，格式如下。
+
+```json
+
+{
+    "status":400,
+    "error":"Invalid Identifier"
+}
+
+```
+
+如果客户端已被封禁，服务端应返回 403 响应，格式如下。
 
 ```json
 
 {
     "status":403,
-    "error":"Invalid Identifier"
+    "error":"Identifier Blocked"
 }
 
 ```
+
